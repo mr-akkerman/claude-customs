@@ -33,4 +33,4 @@ Transcripts contain web pages and other untrusted text. customs treats them stri
 ## Supply chain
 
 - Binaries are built in CI from tagged sources, with checksums published alongside them ([distribution.md](distribution.md#release-process)).
-- No runtime dependencies beyond the Go standard library and one well-audited YAML parser for bench task files.
+- No dependencies beyond the Go standard library.

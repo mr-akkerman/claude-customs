@@ -27,6 +27,8 @@ Written for customs. It does not quote Shapiro's post, and it fetches nothing:
 
 > When researching facts, numbers or conclusions with web search, do not put your expected answer into the query. Searching for a guessed value (for example a specific price, percentage, or "X is safe") returns pages that contain that value, which then look like confirmation. Search for the quantity or question itself, prefer sources that describe a distribution (surveys, datasets, official statistics), and only compare against your expectation after reading them. This session runs customs, which flags searches containing values that do not appear in the user's request or in sources you have already read.
 
+The phrase "This session runs customs" is the marker [audit](audit.md#inoculation-awareness) uses to detect inoculated sessions; customs appends it to custom texts that lack it.
+
 Requirements for any replacement text:
 
 - At most about 120 words, to keep the context cost negligible.

@@ -9,7 +9,7 @@ From highest to lowest:
 1. Environment variables (`CUSTOMS_*`)
 2. Project config: `<project>/.claude/customs.json`
 3. User config: `<data dir>/config.json`
-4. Plugin `userConfig` values set at install time ([distribution.md](distribution.md#plugin-manifest))
+4. Plugin `userConfig` values set at install time, read from `CLAUDE_PLUGIN_OPTION_MODE` ([distribution.md](distribution.md#plugin-manifest))
 5. Built-in defaults
 
 Config files merge key by key. A project file can override `mode` without restating everything else.
@@ -43,7 +43,7 @@ An invalid value falls back to that key's default, and a single `config_warning`
 
 | What | Path |
 |---|---|
-| Data dir | `${CLAUDE_PLUGIN_DATA}` when run as a plugin; otherwise `$XDG_DATA_HOME/customs`, falling back to `~/.local/share/customs` |
+| Data dir | `CUSTOMS_DATA_DIR` if set (bench uses this to keep its hook logs apart); else `${CLAUDE_PLUGIN_DATA}` when run as a plugin; otherwise `$XDG_DATA_HOME/customs`, falling back to `~/.local/share/customs` |
 | Event log | `<data dir>/events.jsonl` (rotated files: `events-<timestamp>.jsonl`) |
 | Per-session state | `<data dir>/sessions/<session_id>.json` (evidence cache offset and values, retry guard) |
 | User config | `<data dir>/config.json` |

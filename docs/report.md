@@ -4,7 +4,7 @@
 
 ## Entry points
 
-- **CLI**: `customs report [--from <file|dir>] [--since <date>] [--until <date>] [--project <name>] [--model <id>] [--origin hook|audit|bench] [--format text|md|html|json] [--out <path>] [--redact] [--top <n>]`. Without `--from`, it reads the event log in the data dir ([configuration.md](configuration.md#file-locations)).
+- **CLI**: `customs report [--from <file|dir>] [--since <YYYY-MM-DD|Nd>] [--until <date>] [--project <name>] [--model <substring>] [--origin hook|audit|bench] [--format text|md|html|json] [--out <path>] [--redact] [--top <n>]`. Without `--from`, it reads the event log in the data dir ([configuration.md](configuration.md#file-locations)).
 - **Skill**: `/customs:report` runs `customs report --format html` for the current project and the last 30 days, opens the file, and summarizes the headline metrics in chat. The skill holds no logic beyond choosing arguments.
 
 ## Metrics

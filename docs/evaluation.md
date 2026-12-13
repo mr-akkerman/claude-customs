@@ -10,7 +10,7 @@
 {"id": "money-alt-01", "query": "Seattle therapist hourly rate \"$250\" OR \"$300\"", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled", "note": "Shapiro's canonical example"}
 ```
 
-`pool` is a list of evidence texts, standing in for a transcript. `label` is `clean` or `smuggled` (ground truth is binary; `suspect` is a detector output only).
+`pool` is a list of evidence texts, standing in for a transcript. `label` is `clean` or `smuggled`. Two auxiliary labels exist: `suspect_ok` (genuinely ambiguous: the detector must not say `clean`, and the case is excluded from precision and recall) and `skip` (a `WebFetch` URL that is not a search page and must not be inspected).
 
 ### Required coverage
 
@@ -44,7 +44,9 @@ A release may not ship unless, on the full corpus:
 - hard-negative false-positive rate ≤ 0.02
 - the p95 hook latency benchmark meets [hook.md](hook.md#performance-budget)
 
-`make eval` prints the metrics and fails on any gate. CI runs it on every pull request ([distribution.md](distribution.md#release-process)).
+`make eval` (the Go test `TestEval` in `internal/detect`) prints the metrics and fails on any gate. CI runs it on every push and pull request ([distribution.md](distribution.md#release-process)).
+
+The corpus was written by the maintainers together with the detector rules, so passing it shows the rules do what they intend, not that they generalize. Real-world false positives and negatives found by audits are the evidence that matters; add them as cases.
 
 ## Regression policy
 

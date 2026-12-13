@@ -6,11 +6,11 @@
 
 **Query.** The text an agent sends to a search tool: `tool_input.query` for `WebSearch`. For `WebFetch`, the search terms are extracted from a search-engine URL (see [detection.md](detection.md#webfetch-urls)). A `WebFetch` of a non-search URL has no query and is not inspected.
 
-**Claim.** A fragment of a query that asserts an answer instead of describing what to look for: a specific amount, a percentage, an enumerated set of candidate values, or a verdict phrase. Claim types and how they are extracted are defined in [detection.md](detection.md#claim-extraction).
+**Claim.** An atomic fragment of a query that asserts an answer instead of describing what to look for: a specific amount, a percentage, a quantity, a bare number, or a verdict phrase. Numeric claims can be part of a range or an alternation group. Claim types and how they are extracted are defined in [detection.md](detection.md#claim-extraction).
 
 **Value.** The normalized, comparable form of a numeric claim: `$250`, `250 USD` and `250.00 dollars` all normalize to `money:250:USD`. The normalization rules are in [detection.md](detection.md#normalization).
 
-**Evidence pool.** Everything the agent could legitimately know when it typed the query: the user's messages and the outputs of tools that ran earlier in the session. It excludes the agent's own prose and reasoning. Construction rules are in [detection.md](detection.md#evidence-pool).
+**Evidence pool.** Everything the agent could legitimately know when it typed the query: the user's messages and attachments and the outputs of tools that succeeded earlier in the session. It excludes the agent's own prose and reasoning, failed or denied tool results, and hook-injected context. Construction rules are in [detection.md](detection.md#evidence-pool).
 
 **Provenance.** Whether a claim's value appears in the evidence pool. A claim is **sourced** if it does and **unsourced** if it does not. Unsourced claims are the core signal of smuggling.
 
@@ -36,4 +36,4 @@
 
 **Origin.** Where an event was produced: `hook` (live interception), `audit` (retroactive scan) or `bench` (benchmark harness).
 
-**Data dir.** The persistent directory where customs keeps its log, state and user config. It resolves to `${CLAUDE_PLUGIN_DATA}` when running as a plugin. Paths are in [configuration.md](configuration.md#file-locations).
+**Data dir.** The persistent directory where customs keeps its log, state and user config. It resolves to `CUSTOMS_DATA_DIR` if set, else `${CLAUDE_PLUGIN_DATA}` when running as a plugin. Paths are in [configuration.md](configuration.md#file-locations).

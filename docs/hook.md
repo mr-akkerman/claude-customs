@@ -86,7 +86,7 @@ Block mode must not trap the agent in a loop.
 
 ## Performance budget
 
-- p95 under 50 ms and p99 under 150 ms per call with the judge disabled, for transcripts up to 50 MB, thanks to [incremental reading](detection.md#evidence-pool).
+- p95 under 50 ms and p99 under 150 ms per call with the judge disabled, for transcripts up to 50 MB, thanks to [incremental reading](detection.md#evidence-pool). Measured in real Claude Code sessions: 1–3 ms per call.
 - Hard internal deadline: 2 s without the judge, `judge.timeout_ms` + 500 ms with it. On deadline, customs fails open.
 
 ## Errors

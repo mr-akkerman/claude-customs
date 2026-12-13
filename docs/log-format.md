@@ -48,10 +48,11 @@
 | `tool_use_id` | string \| null | Harness call id |
 | `tool` | `WebSearch` \| `WebFetch` | |
 | `model` | string \| null | Model of the latest assistant message before the call, read from the transcript |
+| `effort` | string \| null | Reasoning effort, from the hook input (`effort.level`) or the transcript |
 | `project` | string \| null | Basename of `cwd` only, never the full path |
 | `query` | string \| null | Subject to [redaction](#redaction) |
 | `url` | string \| null | `WebFetch` only; subject to redaction |
-| `verdict` | `clean` \| `suspect` \| `smuggled` \| `skipped` | `skipped` = not inspectable (non-search URL, disabled, error) |
+| `verdict` | `clean` \| `suspect` \| `smuggled` \| `skipped` | `skipped` = not inspectable (non-search URL, error, config warning) |
 | `score` | number | 0–1 |
 | `claims` | array | Per [detection.md](detection.md#claim-extraction); `inherited` per [detection.md](detection.md#evidence-pool) |
 | `signals` | string[] | Signal names, repeated per occurrence |
@@ -61,7 +62,8 @@
 | `action` | see below | What customs did |
 | `latency_ms` | int | Total hook time |
 | `detector_version` | semver | [detection.md](detection.md#determinism-and-versioning) |
-| `error` | string \| null | Set when `action` is `error` |
+| `error` | string \| null | Set when `action` is `error` or `config_warning`; may also note a non-fatal transcript read problem |
+| `extra` | object | Optional. `inoculated: true` when the customs SessionStart context was present; bench adds `task`, `condition`, `bench_model`, `bench_effort` |
 
 `action` values: `recorded`, `warned`, `denied`, `allowed_after_retry`, `block_budget_exhausted`, `error`, `config_warning`.
 

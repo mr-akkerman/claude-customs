@@ -7,15 +7,15 @@
 In Claude Code:
 
 ```
-/plugin marketplace add OWNER/customs
-/plugin install customs@customs
+/plugin marketplace add mr-akkerman/claude-customs
+/plugin install customs@claude-customs
 ```
 
-`OWNER` is the GitHub account that hosts the public repository. Restart the session afterwards. Uninstall with `/plugin uninstall customs@customs`.
+Restart the session afterwards. Uninstall with `/plugin uninstall customs@claude-customs`.
 
 The CLI (for `audit`, `report`, `bench` outside Claude Code) is the same binary the plugin ships. It is also available as:
 
-- `go install github.com/OWNER/customs/cmd/customs@latest`
+- `go install github.com/mr-akkerman/claude-customs/cmd/customs@latest`
 - prebuilt archives on the GitHub Releases page
 
 ## Repository layout
@@ -23,10 +23,10 @@ The CLI (for `audit`, `report`, `bench` outside Claude Code) is the same binary 
 The repository is both the plugin and its own marketplace.
 
 ```
-customs/
+claude-customs/
 ├── .claude-plugin/
 │   ├── plugin.json            # plugin manifest
-│   └── marketplace.json       # single-plugin marketplace, source "./"
+│   └── marketplace.json       # single-plugin marketplace "claude-customs", source "./"
 ├── hooks/
 │   └── hooks.json             # PreToolUse + SessionStart registration
 ├── skills/
@@ -39,16 +39,18 @@ customs/
 │   └── customs-linux-arm64
 ├── cmd/customs/               # CLI entry point
 ├── internal/                  # detect, transcript, judge, hook, config, logx, report, audit, bench
-├── bench/tasks.yaml
+├── bench/tasks.json
 ├── testdata/corpus/
 ├── docs/
+├── assets/                    # README images (hero.html is the hero source)
+├── .github/workflows/         # ci.yml, release.yml
 ├── README.md
 └── LICENSE                    # MIT
 ```
 
 ## Plugin manifest
 
-`.claude-plugin/plugin.json` declares `name: "customs"`, `version`, `description`, `author`, `homepage`, `repository`, `license: "MIT"`, `keywords`, and `userConfig` for `mode` (`log` | `warn` | `block`). The skill and hooks use the default `skills/` and `hooks/` locations.
+`.claude-plugin/plugin.json` declares `name: "customs"`, `version`, `description`, `author`, `homepage`, `repository`, `license: "MIT"`, `keywords`, and a string `userConfig` field `mode` (default `warn`). Hooks receive it as `CLAUDE_PLUGIN_OPTION_MODE`; an invalid value falls back to the default ([configuration.md](configuration.md#settings)). The `options` picker key is not used because Claude Code versions before 2.1.271 reject it. The skill and hooks use the default `skills/` and `hooks/` locations.
 
 ## Hooks config
 
@@ -82,13 +84,13 @@ Claude Code installs plugins from git and does not run a build step, so prebuilt
 
 Windows is not supported in v1.
 
-Binaries are built with `CGO_ENABLED=0`, `-trimpath` and `-ldflags "-s -w"`, keeping each under about 5 MB.
+Binaries are built with `CGO_ENABLED=0`, `-trimpath` and `-ldflags "-s -w"` (`make binaries`); each is about 9 MB.
 
 ## Release process
 
-1. CI on every PR: `go vet`, unit tests, `make eval` ([evaluation.md](evaluation.md#release-gates)), `claude plugin validate .`.
-2. A tag `vX.Y.Z` triggers goreleaser: it builds the four binaries, publishes archives and `checksums.txt` to GitHub Releases, and opens a PR that updates `bin/` and the `version` in `plugin.json`.
-3. Merging that PR makes the release installable through the marketplace.
+1. CI on every push and PR: `go vet`, `gofmt`, unit tests, the evaluation gates ([evaluation.md](evaluation.md#release-gates)), and a JSON check of the plugin manifests.
+2. Releasing: bump `version` in `plugin.json`, run `make binaries VERSION=vX.Y.Z`, commit `bin/`, tag `vX.Y.Z` and push. The release workflow rebuilds the binaries from the tag and publishes archives plus `checksums.txt` to GitHub Releases.
+3. The marketplace serves whatever is on the default branch, so the commit with the new `bin/` is the release.
 
 Versioning: semver. The plugin version, the CLI version and the `detector_version` ([detection.md](detection.md#determinism-and-versioning)) are reported separately. The detector version changes only when verdicts can change.
 
