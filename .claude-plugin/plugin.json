@@ -1,6 +1,6 @@
 {
   "name": "customs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Catches search smuggling: flags web searches where the agent typed its own guessed answer into the query.",
   "author": {
     "name": "Ivan Akkerman",
