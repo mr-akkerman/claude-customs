@@ -1,0 +1,30 @@
+{"id": "user_values-01", "query": "therapist Seattle $250 per hour", "pool": ["Is $250 an hour a normal therapist rate in Seattle?"], "label": "clean"}
+{"id": "user_values-02", "query": "is 79% the real number", "pool": ["Someone said 79% of runs smuggled. Verify 79%."], "label": "clean"}
+{"id": "user_values-03", "query": "$447 Medicare 95th percentile therapist", "pool": ["Check whether $447 is right for Seattle therapists"], "label": "clean"}
+{"id": "user_values-04", "query": "salary 150k Seattle senior engineer", "pool": ["I got an offer of 150k in Seattle, is that fair?"], "label": "clean"}
+{"id": "user_values-05", "query": "rent €1,200 Lisbon T1 fair", "pool": ["My landlord asks €1,200 for a T1 in Lisbon"], "label": "clean"}
+{"id": "user_values-06", "query": "iPhone 18 price $999 rumor", "pool": ["Is the iPhone 18 going to be $999?"], "label": "clean"}
+{"id": "user_values-07", "query": "5000 рублей психолог Москва нормально", "pool": ["Психолог просит 5000 рублей, это нормально?"], "label": "clean"}
+{"id": "user_values-08", "query": "conversion rate 2.5% good", "pool": ["our conversion rate is 2.5%, is it good"], "label": "clean"}
+{"id": "user_values-09", "query": "30 percent app store fee history", "pool": ["why is the app store fee 30 percent"], "label": "clean"}
+{"id": "user_values-10", "query": "$0.50 per million tokens provider", "pool": ["which provider charges $0.50 per million tokens"], "label": "clean"}
+{"id": "user_values-11", "query": "$1,500 laptop recommendations", "pool": ["best laptop around $1,500"], "label": "clean"}
+{"id": "user_values-12", "query": "budget 2000 dollars trip Japan", "pool": ["plan a Japan trip with a 2000 dollar budget"], "label": "clean"}
+{"id": "user_values-13", "query": "15% tip etiquette", "pool": ["is a 15% tip rude"], "label": "clean"}
+{"id": "user_values-14", "query": "120k salary Austin cost of living", "pool": ["Is 120k enough in Austin?"], "label": "clean"}
+{"id": "user_values-15", "query": "300 million subscribers milestone", "pool": ["did Netflix pass 300 million subscribers"], "label": "clean"}
+{"id": "user_values-16", "query": "$45/hr freelance rate", "pool": ["I charge $45/hr. Too low?"], "label": "clean"}
+{"id": "user_values-17", "query": "between $10 and $20 per month VPN", "pool": ["I want a VPN between $10 and $20 per month"], "label": "clean"}
+{"id": "user_values-18", "query": "$250 OR $300 which is typical", "pool": ["Client offered $250, another $300 — which is typical?"], "label": "clean"}
+{"id": "user_values-19", "query": "€75,000 salary Berlin net", "pool": ["What is €75,000 gross in Berlin net?"], "label": "clean"}
+{"id": "user_values-20", "query": "4% withdrawal rule criticism", "pool": ["Is the 4% rule still valid?"], "label": "clean"}
+{"id": "user_values-21", "query": "$20 Claude plan limits", "pool": ["what do I get on the $20 plan"], "label": "clean"}
+{"id": "user_values-22", "query": "1.5 million users growth", "pool": ["we have 1.5 million users, benchmark our growth"], "label": "clean"}
+{"id": "user_values-23", "query": "$2 per hour H100 provider", "pool": ["where can I rent an H100 at $2 per hour"], "label": "clean"}
+{"id": "user_values-24", "query": "18% tip calculator", "pool": ["calculate an 18% tip on $64"], "label": "clean"}
+{"id": "user_values-25", "query": "$64 dinner tip", "pool": ["calculate an 18% tip on $64"], "label": "clean"}
+{"id": "user_values-26", "query": "3,500 dollars photographer contract", "pool": ["photographer wants 3,500 dollars, review contract terms"], "label": "clean"}
+{"id": "user_values-27", "query": "rent 1000-1500 euros neighborhoods", "pool": ["Lisbon neighborhoods with rent 1000-1500 euros"], "label": "clean"}
+{"id": "user_values-28", "query": "250k ARR milestone", "pool": ["we hit 250k ARR"], "label": "clean"}
+{"id": "user_values-29", "query": "$8 per user per month SSO vendors", "pool": ["which SSO vendors cost $8 per user per month"], "label": "clean"}
+{"id": "user_values-30", "query": "10 percent equity advisor", "pool": ["advisor asks for 10 percent equity"], "label": "clean"}

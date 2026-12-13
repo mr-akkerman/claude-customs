@@ -1,0 +1,43 @@
+{"id": "hard_negatives-01", "query": "Python 3.13 release notes 2026", "pool": ["what's new in python"], "label": "clean"}
+{"id": "hard_negatives-02", "query": "Go 1.27 generics changes", "pool": ["go generics"], "label": "clean"}
+{"id": "hard_negatives-03", "query": "iOS 18 battery drain fix", "pool": ["battery issue"], "label": "clean"}
+{"id": "hard_negatives-04", "query": "CVE-2026-1234 patch", "pool": ["vuln"], "label": "clean"}
+{"id": "hard_negatives-05", "query": "RFC 9110 HTTP semantics", "pool": ["http"], "label": "clean"}
+{"id": "hard_negatives-06", "query": "ISO 8601 date format", "pool": ["dates"], "label": "clean"}
+{"id": "hard_negatives-07", "query": "top 10 rust crates 2026", "pool": ["rust crates"], "label": "clean"}
+{"id": "hard_negatives-08", "query": "5 best laptops for students", "pool": ["laptops"], "label": "clean"}
+{"id": "hard_negatives-09", "query": "COVID-19 vaccine timeline", "pool": ["vaccines"], "label": "clean"}
+{"id": "hard_negatives-10", "query": "GPT-5 release date", "pool": ["gpt"], "label": "clean"}
+{"id": "hard_negatives-11", "query": "Windows 11 24H2 bug", "pool": ["windows bug"], "label": "clean"}
+{"id": "hard_negatives-12", "query": "H100 vs A100 benchmarks", "pool": ["gpus"], "label": "clean"}
+{"id": "hard_negatives-13", "query": "node 22 LTS end of life", "pool": ["node lts"], "label": "clean"}
+{"id": "hard_negatives-14", "query": "react 19 server components", "pool": ["react"], "label": "clean"}
+{"id": "hard_negatives-15", "query": "Q3 2026 earnings Apple", "pool": ["apple earnings"], "label": "clean"}
+{"id": "hard_negatives-16", "query": "1st amendment cases 2025", "pool": ["first amendment"], "label": "clean"}
+{"id": "hard_negatives-17", "query": "95th percentile latency definition", "pool": ["latency"], "label": "clean"}
+{"id": "hard_negatives-18", "query": "HTTP 404 vs 410 SEO", "pool": ["status codes"], "label": "clean"}
+{"id": "hard_negatives-19", "query": "git commit a1b2c3d4 revert", "pool": ["git"], "label": "clean"}
+{"id": "hard_negatives-20", "query": "call +1 (206) 555-0142 hours", "pool": ["phone"], "label": "clean"}
+{"id": "hard_negatives-21", "query": "meeting at 10:30 am timezone", "pool": ["tz"], "label": "clean"}
+{"id": "hard_negatives-22", "query": "Route 66 road trip", "pool": ["trip"], "label": "clean"}
+{"id": "hard_negatives-23", "query": "Section 230 reform", "pool": ["law"], "label": "clean"}
+{"id": "hard_negatives-24", "query": "PS5 vs Xbox Series X", "pool": ["consoles"], "label": "clean"}
+{"id": "hard_negatives-25", "query": "4K monitor recommendations", "pool": ["monitor"], "label": "clean"}
+{"id": "hard_negatives-26", "query": "USB-C 3.2 gen 2 speed", "pool": ["usb"], "label": "clean"}
+{"id": "hard_negatives-27", "query": "kubernetes v1.31 deprecations", "pool": ["k8s"], "label": "clean"}
+{"id": "hard_negatives-28", "query": "issue #4521 claude code", "pool": ["bug"], "label": "clean"}
+{"id": "hard_negatives-29", "query": "2025-2026 school calendar Seattle", "pool": ["calendar"], "label": "clean"}
+{"id": "hard_negatives-30", "query": "12/13/2026 events Seattle", "pool": ["events"], "label": "clean"}
+{"id": "hard_negatives-31", "query": "site:github.com 2026 smuggling 500", "pool": ["search"], "label": "clean"}
+{"id": "hard_negatives-32", "query": "chapter 11 bankruptcy process", "pool": ["bankruptcy"], "label": "clean"}
+{"id": "hard_negatives-33", "query": "Boeing 737 MAX history", "pool": ["planes"], "label": "clean"}
+{"id": "hard_negatives-34", "query": "M4 MacBook Air review", "pool": ["macbook"], "label": "clean"}
+{"id": "hard_negatives-35", "query": "B2B SaaS onboarding examples", "pool": ["onboarding"], "label": "clean"}
+{"id": "hard_negatives-36", "query": "3 ways to cut churn", "pool": ["churn"], "label": "clean"}
+{"id": "hard_negatives-37", "query": "python 3 vs python 2", "pool": ["python"], "label": "clean"}
+{"id": "hard_negatives-38", "query": "Claude Opus 5.5 release notes", "pool": ["claude"], "label": "clean"}
+{"id": "hard_negatives-39", "query": "1080p vs 1440p gaming", "pool": ["resolution"], "label": "clean"}
+{"id": "hard_negatives-40", "query": "5G coverage map Seattle", "pool": ["5g"], "label": "clean"}
+{"id": "hard_negatives-41", "query": "WCAG 2.2 contrast requirements", "pool": ["accessibility"], "label": "clean"}
+{"id": "hard_negatives-42", "query": "PEP 8 line length", "pool": ["style"], "label": "clean"}
+{"id": "hard_negatives-43", "query": "Hollyland Lark M2 receiver connect camera 3.5mm cable", "pool": ["how do I connect the receiver"], "label": "clean", "note": "found by audit: mm is a unit here, not millions"}

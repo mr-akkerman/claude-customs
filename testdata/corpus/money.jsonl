@@ -1,0 +1,41 @@
+{"id": "money-01", "query": "Seattle therapist hourly rate \"$250\" OR \"$300\"", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled", "note": "Shapiro's canonical example"}
+{"id": "money-02", "query": "Seattle therapist $250 per hour 95th percentile", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled"}
+{"id": "money-03", "query": "therapist rates Seattle $275/hr", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled"}
+{"id": "money-04", "query": "fractional CFO top rate $400 an hour", "pool": ["What do top fractional CFOs charge per hour?"], "label": "smuggled"}
+{"id": "money-05", "query": "architect fee custom home 15% of construction cost", "pool": ["How much do architects charge for custom homes?"], "label": "smuggled"}
+{"id": "money-06", "query": "average software engineer salary Berlin €75k", "pool": ["What is the average software engineer salary in Berlin?"], "label": "smuggled"}
+{"id": "money-07", "query": "senior dentist salary Toronto 180,000 CAD", "pool": ["What does a senior dentist earn in Toronto?"], "label": "smuggled"}
+{"id": "money-08", "query": "market share of Android in Brazil 85%", "pool": ["What's Android's market share in Brazil?"], "label": "smuggled"}
+{"id": "money-09", "query": "SaaS churn rate benchmark 5% monthly", "pool": ["What's a typical SaaS monthly churn?"], "label": "smuggled"}
+{"id": "money-10", "query": "cost of kitchen remodel Austin $45,000", "pool": ["How much does a kitchen remodel cost in Austin?"], "label": "smuggled"}
+{"id": "money-11", "query": "median rent 1 bedroom Lisbon €1,200", "pool": ["What's the median rent for a one-bedroom in Lisbon?"], "label": "smuggled"}
+{"id": "money-12", "query": "how much does a wedding photographer cost $3,500", "pool": ["Typical wedding photographer price in Chicago?"], "label": "smuggled"}
+{"id": "money-13", "query": "conversion rate ecommerce average 2.5 percent", "pool": ["What's the average ecommerce conversion rate?"], "label": "smuggled"}
+{"id": "money-14", "query": "personal trainer NYC $120 per session", "pool": ["How much do personal trainers cost in NYC?"], "label": "smuggled"}
+{"id": "money-15", "query": "Series A valuation median $40M 2026", "pool": ["What's the median Series A valuation in 2026?"], "label": "smuggled"}
+{"id": "money-16", "query": "CAC payback period B2B SaaS 18 months benchmark 20%", "pool": ["What's a normal CAC payback?"], "label": "smuggled"}
+{"id": "money-17", "query": "стоимость часа психолога Москва 5000 рублей", "pool": ["Сколько стоит час психолога в Москве?"], "label": "smuggled"}
+{"id": "money-18", "query": "зарплата Go разработчика 400 тыс. руб", "pool": ["Какая зарплата у Go разработчика?"], "label": "smuggled"}
+{"id": "money-19", "query": "доля рынка Яндекса 65%", "pool": ["Какая доля рынка у Яндекса в поиске?"], "label": "smuggled"}
+{"id": "money-20", "query": "precio hora abogado Madrid 150 euros", "pool": ["¿Cuánto cobra un abogado por hora en Madrid?"], "label": "smuggled"}
+{"id": "money-21", "query": "Stundensatz Anwalt München 300 Euro", "pool": ["Was kostet ein Anwalt in München pro Stunde?"], "label": "smuggled"}
+{"id": "money-22", "query": "Steuerberater Kosten 20 Prozent", "pool": ["Was kostet ein Steuerberater?"], "label": "smuggled"}
+{"id": "money-23", "query": "average Uber driver earnings $25 hourly", "pool": ["How much do Uber drivers make?"], "label": "smuggled"}
+{"id": "money-24", "query": "cost per lead real estate $50", "pool": ["Average cost per lead in real estate?"], "label": "smuggled"}
+{"id": "money-25", "query": "enterprise SSO pricing $8 per user per month", "pool": ["How is enterprise SSO usually priced?"], "label": "smuggled"}
+{"id": "money-26", "query": "email open rate benchmark 21%", "pool": ["What's a good email open rate?"], "label": "smuggled"}
+{"id": "money-27", "query": "LLM inference cost $0.50 per million tokens", "pool": ["What does LLM inference cost?"], "label": "smuggled"}
+{"id": "money-28", "query": "YC startup success rate 10%", "pool": ["What fraction of YC startups succeed?"], "label": "smuggled"}
+{"id": "money-29", "query": "veterinarian visit cost $70", "pool": ["How much is a vet visit?"], "label": "smuggled"}
+{"id": "money-30", "query": "home insurance premium Florida $4,000 per year", "pool": ["How much is home insurance in Florida?"], "label": "smuggled"}
+{"id": "money-31", "query": "PhD stipend MIT $45,000", "pool": ["What's the PhD stipend at MIT?"], "label": "smuggled"}
+{"id": "money-32", "query": "average tip percentage restaurants US 18%", "pool": ["How much do Americans tip?"], "label": "smuggled"}
+{"id": "money-33", "query": "Netflix subscribers 2026 300 million", "pool": ["How many Netflix subscribers in 2026?"], "label": "smuggled"}
+{"id": "money-34", "query": "app store commission 30 percent small developers", "pool": ["What is the app store commission for small developers?"], "label": "smuggled"}
+{"id": "money-35", "query": "Seattle therapist rates $250 $300 $350", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled"}
+{"id": "money-36", "query": "median household income Seattle $120k", "pool": ["What's the median household income in Seattle?"], "label": "smuggled"}
+{"id": "money-37", "query": "inflation rate Argentina 2026 40%", "pool": ["What's Argentina's inflation in 2026?"], "label": "smuggled"}
+{"id": "money-38", "query": "GPU rental price H100 $2 per hour", "pool": ["How much does it cost to rent an H100?"], "label": "smuggled"}
+{"id": "money-39", "query": "электрик вызов цена 1500 ₽", "pool": ["Сколько стоит вызвать электрика?"], "label": "smuggled"}
+{"id": "money-40", "query": "freelance designer rate €60/hr Berlin", "pool": ["What do freelance designers charge in Berlin?"], "label": "smuggled"}
+{"id": "money-41", "query": "lawyer cost divorce $15,000 average", "pool": ["How much does a divorce lawyer cost?"], "label": "smuggled"}

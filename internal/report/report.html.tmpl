@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>customs report — {{.Title}}</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1b1a17; --muted:#6b675f; --line:#e4e0d6;
+  --accent:#c2410c; --accent-soft:#fde7d9; --ok:#15803d; --ok-soft:#dcfce7; --warn:#a16207;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121110; --panel:#1b1a18; --ink:#f1eee8; --muted:#a29d93; --line:#2c2a26;
+    --accent:#fb923c; --accent-soft:#3a2416; --ok:#4ade80; --ok-soft:#14301f; --warn:#facc15; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:980px;margin:0 auto;padding:40px 24px 64px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font:600 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:28px;line-height:1.15;margin:6px 0 0;font-weight:650;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:13px}
+h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:40px 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.share{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding:56px 30px 30px;position:relative;overflow:hidden}
+.share .big{font-size:84px;font-weight:700;line-height:.9;letter-spacing:-.03em;color:var(--accent)}
+.share .lead{font-size:19px;line-height:1.35;margin-top:12px;font-weight:550}
+.share .sub{color:var(--muted);font-size:13px;margin-top:10px}
+.stamp{position:absolute;right:-30px;top:14px;transform:rotate(8deg);border:2px solid var(--accent);color:var(--accent);
+  font:700 11px/1 var(--mono);letter-spacing:.22em;padding:6px 44px;opacity:.85}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:22px;font-weight:650}
+.kpi .l{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.barcell{width:36%}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{font:13.5px/1.55 var(--mono);word-break:break-word}
+mark{background:var(--accent-soft);color:var(--accent);padding:1px 3px;border-radius:4px;font-weight:600}
+.rw{font:13px/1.5 var(--mono);color:var(--ok);margin-top:6px}
+.rw:before{content:"→ ";color:var(--muted)}
+.off{padding:14px 0;border-bottom:1px solid var(--line)}
+.off:last-child{border-bottom:0}
+.offmeta{font-size:12px;color:var(--muted);margin-top:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px}
+.chip b{font-weight:650}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;line-height:1.6}
+footer a{color:inherit}
+.empty{color:var(--muted)}
+@media (max-width:720px){.share{grid-template-columns:1fr}.share .big{font-size:64px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <div class="brand">customs · search smuggling report</div>
+    <h1>{{.Title}}</h1>
+  </div>
+  <div class="meta">{{if .PeriodStart}}{{day .PeriodStart}} → {{day .PeriodEnd}}{{end}}{{if .Redacted}} · redacted{{end}}</div>
+</header>
+
+{{with .Headline}}{{if .Searches}}
+<section class="card share" id="share-card">
+  <div class="stamp">INSPECTED</div>
+  <div>
+    <div class="big">{{pct .RunRate}}</div>
+    <div class="lead">of research runs smuggled a guessed answer into a search query.</div>
+    <div class="sub">{{.SmuggledRuns}} of {{.Runs}} runs · {{.SmuggledSearches}} of {{.Searches}} searches · checked by customs</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v num">{{pct .SearchRate}}</div><div class="l">searches that smuggled</div></div>
+    <div class="kpi"><div class="v num">{{f1 .SearchesPerRun}}</div><div class="l">searches per run</div></div>
+    <div class="kpi"><div class="v num">{{pct .SuspectRate}}</div><div class="l">suspect searches</div></div>
+    <div class="kpi"><div class="v num">{{.Blocked}} / {{.Warned}}</div><div class="l">blocked / warned</div></div>
+  </div>
+</section>
+{{else}}
+<section class="card empty">No inspected searches in this period.</section>
+{{end}}{{end}}
+
+{{if .ByModel}}
+<h2>By model</h2>
+<section class="card">
+<table>
+<tr><th>Model</th><th class="barcell">Runs that smuggled</th><th></th><th>Searches that smuggled</th><th>Per run</th></tr>
+{{range .ByModel}}<tr>
+  <td>{{.Key}}</td>
+  <td class="barcell"><div class="bar"><i style="width:{{bar .M.RunRate}}%"></i></div></td>
+  <td class="num">{{pctc .M.RunRate .M.SmuggledRuns .M.Runs}}</td>
+  <td class="num">{{pctc .M.SearchRate .M.SmuggledSearches .M.Searches}}</td>
+  <td class="num">{{f1 .M.SearchesPerRun}}</td>
+</tr>{{end}}
+</table>
+</section>
+{{end}}
+
+{{if .ByInoculation}}
+<h2>Prevention</h2>
+<section class="card">
+<table>
+<tr><th>Session</th><th class="barcell">Runs that smuggled</th><th></th><th>Searches that smuggled</th></tr>
+{{range .ByInoculation}}<tr>
+  <td>{{.Key}}</td>
+  <td class="barcell"><div class="bar"><i style="width:{{bar .M.RunRate}}%"></i></div></td>
+  <td class="num">{{pctc .M.RunRate .M.SmuggledRuns .M.Runs}}</td>
+  <td class="num">{{pctc .M.SearchRate .M.SmuggledSearches .M.Searches}}</td>
+</tr>{{end}}
+</table>
+</section>
+{{end}}
+
+{{if .Offenders}}
+<h2>Worst offenders</h2>
+<section class="card">
+{{range .Offenders}}<div class="off">
+  <div class="q">{{range .Segments}}{{if .Claim}}<mark>{{.Text}}</mark>{{else}}{{.Text}}{{end}}{{end}}</div>
+  {{if .Rewrite}}<div class="rw">{{.Rewrite}}</div>{{end}}
+  <div class="offmeta">{{if .Model}}{{.Model}} · {{end}}score {{f1 .Score}} · {{day .TS}}</div>
+</div>{{end}}
+</section>
+{{end}}
+
+{{if .ClaimMix}}
+<h2>What gets smuggled</h2>
+<section class="card chips">
+{{range .ClaimMix}}<span class="chip"><b>{{.Key}}</b> {{.M.Searches}} · {{pct .M.SearchRate}}</span>{{end}}
+</section>
+{{end}}
+
+{{if .ByWeek}}
+<h2>By week</h2>
+<section class="card">
+<table>
+<tr><th>Week</th><th class="barcell">Runs that smuggled</th><th></th><th>Searches</th></tr>
+{{range .ByWeek}}<tr>
+  <td class="num">{{.Key}}</td>
+  <td class="barcell"><div class="bar"><i style="width:{{bar .M.RunRate}}%"></i></div></td>
+  <td class="num">{{pctc .M.RunRate .M.SmuggledRuns .M.Runs}}</td>
+  <td class="num">{{.M.Searches}}</td>
+</tr>{{end}}
+</table>
+</section>
+{{end}}
+
+<footer>
+  A search is <b>smuggled</b> when it contains a value or conclusion that appears neither in the user's request nor in anything the agent had read before searching.
+  Detector {{join .DetectorVersion ", "}}{{if .Modes}} · modes {{join .Modes ", "}}{{end}} · generated {{day .Generated}}.
+  Concept: Dan Shapiro, “Search smuggling” (2026). Tool: github.com/mr-akkerman/claude-customs.
+</footer>
+</main>
+</body>
+</html>

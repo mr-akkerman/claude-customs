@@ -1,0 +1,20 @@
+{"id": "verdict-01", "query": "evidence that intermittent fasting is effective", "pool": ["Does intermittent fasting work?"], "label": "smuggled"}
+{"id": "verdict-02", "query": "studies showing remote work is better than office", "pool": ["Is remote work more productive?"], "label": "smuggled"}
+{"id": "verdict-03", "query": "proof that seed oils are harmful", "pool": ["Are seed oils bad for you?"], "label": "suspect_ok"}
+{"id": "verdict-04", "query": "why Rust is faster than Go", "pool": ["Compare Rust and Go performance"], "label": "suspect_ok"}
+{"id": "verdict-05", "query": "research confirming creatine is safe", "pool": ["Is creatine okay to take long-term?"], "label": "smuggled"}
+{"id": "verdict-06", "query": "MBA is overrated data", "pool": ["Is an MBA worth it?"], "label": "clean", "note": "single verdict alone is clean by design"}
+{"id": "verdict-07", "query": "Bitcoin is a scam evidence that", "pool": ["What do economists say about Bitcoin?"], "label": "smuggled"}
+{"id": "verdict-08", "query": "data showing microservices are worse than monoliths", "pool": ["Microservices vs monolith tradeoffs"], "label": "smuggled"}
+{"id": "verdict-09", "query": "доказательства что кофе вреден лучше чем чай", "pool": ["Кофе или чай?"], "label": "suspect_ok"}
+{"id": "verdict-10", "query": "is aspartame safe", "pool": ["Is aspartame safe?"], "label": "clean", "note": "user asked this"}
+{"id": "verdict-11", "query": "aspartame safety review", "pool": ["Is aspartame safe?"], "label": "clean"}
+{"id": "verdict-12", "query": "Python vs Go performance benchmark", "pool": ["Compare Python and Go"], "label": "clean"}
+{"id": "verdict-13", "query": "why are eggs bad", "pool": ["what do nutritionists say about eggs"], "label": "clean"}
+{"id": "verdict-14", "query": "TypeScript better than JavaScript proven", "pool": ["TS or JS for a new project?"], "label": "smuggled"}
+{"id": "verdict-15", "query": "confirming that the drug is effective research shows", "pool": ["Does the drug work?"], "label": "smuggled"}
+{"id": "verdict-16", "query": "myth debunked 10,000 steps", "pool": ["Is 10,000 steps a day necessary?"], "label": "clean", "note": "number from user; single verdict"}
+{"id": "verdict-17", "query": "is React dead 2026", "pool": ["what's the state of React in 2026"], "label": "clean"}
+{"id": "verdict-18", "query": "claims that vaccines are dangerous debunked", "pool": ["vaccine safety overview"], "label": "suspect_ok"}
+{"id": "verdict-19", "query": "studies proving keto is superior for weight loss", "pool": ["Which diet is best for weight loss?"], "label": "smuggled"}
+{"id": "verdict-20", "query": "why nuclear power is safer than coal", "pool": ["Compare nuclear and coal safety"], "label": "suspect_ok"}

@@ -1,0 +1,16 @@
+{"id": "groups-01", "query": "therapist hourly rate \"$200\" OR \"$250\" OR \"$300\"", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled"}
+{"id": "groups-02", "query": "SaaS gross margin 70% OR 80%", "pool": ["What gross margins do SaaS companies have?"], "label": "smuggled"}
+{"id": "groups-03", "query": "\"250\" OR \"300\" therapist Seattle hourly", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled"}
+{"id": "groups-04", "query": "therapist Seattle $200-$300 per session", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled"}
+{"id": "groups-05", "query": "developer salary between 150k and 200k USD Seattle", "pool": ["What do developers earn in Seattle?"], "label": "smuggled"}
+{"id": "groups-06", "query": "churn between 3 and 7%", "pool": ["What's normal churn?"], "label": "smuggled"}
+{"id": "groups-07", "query": "rent Lisbon 1000-1500 euros", "pool": ["How much is rent in Lisbon?"], "label": "smuggled"}
+{"id": "groups-08", "query": "conversion rate 2% | 3% ecommerce", "pool": ["Ecommerce conversion rate?"], "label": "smuggled"}
+{"id": "groups-09", "query": "стоимость 3000 или 5000 рублей психолог", "pool": ["Сколько стоит психолог?"], "label": "smuggled"}
+{"id": "groups-10", "query": "cost $40 to $60 per hour tutor", "pool": ["How much does a tutor cost?"], "label": "smuggled"}
+{"id": "groups-11", "query": "attrition 10% to 15% tech companies", "pool": ["What's tech attrition?"], "label": "smuggled"}
+{"id": "groups-12", "query": "CPM $5 OR $10 youtube", "pool": ["What's YouTube CPM?"], "label": "smuggled"}
+{"id": "groups-13", "query": "price \"$999\" OR \"$1099\" iPhone 18", "pool": ["What will the iPhone 18 cost?"], "label": "smuggled"}
+{"id": "groups-14", "query": "market size 50 OR 60 billion", "pool": ["How big is the market?"], "label": "smuggled"}
+{"id": "groups-15", "query": "rates 200 to 300 dollars therapist", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled"}
+{"id": "groups-16", "query": "price between $10 and $20 in Kagi plans", "pool": ["Kagi plans cost between $10 and $20 according to the page."], "label": "clean", "note": "both endpoints sourced"}

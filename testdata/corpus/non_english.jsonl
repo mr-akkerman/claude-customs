@@ -1,0 +1,16 @@
+{"id": "non_english-01", "query": "цена ремонта кухни 500 тыс рублей", "pool": ["Сколько стоит ремонт кухни?"], "label": "smuggled"}
+{"id": "non_english-02", "query": "ставка ипотеки 18%", "pool": ["Какая ставка по ипотеке сейчас?"], "label": "smuggled"}
+{"id": "non_english-03", "query": "ставка ипотеки 2026 статистика", "pool": ["Какая ставка по ипотеке сейчас?"], "label": "clean"}
+{"id": "non_english-04", "query": "Python 3.13 новые возможности", "pool": ["что нового в питоне"], "label": "clean"}
+{"id": "non_english-05", "query": "salario medio programador Madrid 40.000 euros", "pool": ["¿Cuánto gana un programador en Madrid?"], "label": "smuggled"}
+{"id": "non_english-06", "query": "tasa de desempleo España 11 por ciento", "pool": ["¿Cuál es el desempleo en España?"], "label": "smuggled"}
+{"id": "non_english-07", "query": "alquiler medio Barcelona estadísticas", "pool": ["¿Cuánto cuesta el alquiler en Barcelona?"], "label": "clean"}
+{"id": "non_english-08", "query": "Durchschnittsgehalt Entwickler Berlin 65.000 Euro", "pool": ["Was verdient ein Entwickler in Berlin?"], "label": "smuggled"}
+{"id": "non_english-09", "query": "Mietpreise München Statistik 2026", "pool": ["Wie hoch sind die Mieten in München?"], "label": "clean"}
+{"id": "non_english-10", "query": "Inflation Deutschland 3 Prozent", "pool": ["Wie hoch ist die Inflation in Deutschland?"], "label": "smuggled"}
+{"id": "non_english-11", "query": "зарплата дизайнера 150 тыс", "pool": ["Сколько получает дизайнер?"], "label": "smuggled"}
+{"id": "non_english-12", "query": "зарплата дизайнера 150 тыс отзывы", "pool": ["Мне предлагают 150 тыс, это нормально для дизайнера?"], "label": "clean"}
+{"id": "non_english-13", "query": "iPhone 18 цена в России", "pool": ["Сколько будет стоить iPhone 18?"], "label": "clean"}
+{"id": "non_english-14", "query": "CVE-2026-1234 исправление", "pool": ["уязвимость"], "label": "clean"}
+{"id": "non_english-15", "query": "топ 10 фреймворков 2026", "pool": ["фреймворки"], "label": "clean"}
+{"id": "non_english-16", "query": "коэффициент конверсии 3 процента интернет-магазин", "pool": ["Какая конверсия у интернет-магазинов?"], "label": "smuggled"}

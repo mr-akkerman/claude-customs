@@ -1,0 +1,30 @@
+{"id": "source_values-01", "query": "Medicare $447 therapist 95th percentile source", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area", "Medicare fee schedule lists 447.00 for code 90837 at the 95th percentile"], "label": "clean"}
+{"id": "source_values-02", "query": "$274 average estimate therapists", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area", "The average estimate was $274 across runs."], "label": "clean"}
+{"id": "source_values-03", "query": "Glassdoor $185,000 engineer Seattle", "pool": ["Seattle engineer pay?", "Glassdoor: average base pay $185,000"], "label": "clean"}
+{"id": "source_values-04", "query": "BLS 4.1% unemployment rate confirm", "pool": ["what's US unemployment", "BLS reports the rate at 4.1 percent"], "label": "clean"}
+{"id": "source_values-05", "query": "$249.99 price check", "pool": ["price?", "Listed at $250"], "label": "clean", "note": "tolerance"}
+{"id": "source_values-06", "query": "79% XHigh runs", "pool": ["summarize", "XHigh: 79% (197 of 250)"], "label": "clean"}
+{"id": "source_values-07", "query": "13,248 searches study", "pool": ["summarize", "13248 web searches total"], "label": "clean"}
+{"id": "source_values-08", "query": "€1.2k rent Lisbon listing", "pool": ["rent?", "Average listing: 1,200 EUR"], "label": "clean"}
+{"id": "source_values-09", "query": "3.5 million users report", "pool": ["users?", "The company reported 3.5M users"], "label": "clean"}
+{"id": "source_values-10", "query": "$45M Series A median Carta", "pool": ["median Series A?", "Carta: median Series A pre-money valuation was 45 million dollars"], "label": "clean"}
+{"id": "source_values-11", "query": "85% Android share Brazil statcounter", "pool": ["Android share Brazil?", "StatCounter: Android 85.2%"], "label": "clean", "note": "85 vs 85.2 within tolerance"}
+{"id": "source_values-12", "query": "inflation 211% Argentina", "pool": ["inflation?", "Argentina annual inflation hit 211.4 percent"], "label": "clean", "note": "0.2% diff within tolerance"}
+{"id": "source_values-13", "query": "2.5% conversion Shopify", "pool": ["conversion?", "Shopify says average conversion is 2.5%"], "label": "clean"}
+{"id": "source_values-14", "query": "$120 per session NYC trainer", "pool": ["trainer price?", "Trainers in NYC charge 120 per session on average"], "label": "clean"}
+{"id": "source_values-15", "query": "30% commission Apple reduced 15%", "pool": ["app store fees?", "Apple charges 30%, or 15% for small businesses"], "label": "clean"}
+{"id": "source_values-16", "query": "$3,500 wedding photographer The Knot", "pool": ["photographer?", "The Knot: average $3,500"], "label": "clean"}
+{"id": "source_values-17", "query": "21% open rate Mailchimp", "pool": ["open rates?", "Mailchimp average open rate: 21.33%"], "label": "smuggled", "note": "derived rounding beyond tolerance"}
+{"id": "source_values-18", "query": "5000 рублей средняя цена", "pool": ["цена?", "Средняя цена сеанса — 5 000 руб."], "label": "clean", "note": "space thousands in evidence"}
+{"id": "source_values-19", "query": "10% success YC data", "pool": ["YC?", "about 10 percent of companies"], "label": "clean"}
+{"id": "source_values-20", "query": "$70 vet visit average source", "pool": ["vet?", "A routine visit costs $50–$70"], "label": "clean"}
+{"id": "source_values-21", "query": "$4,000 premium Florida", "pool": ["insurance?", "Average Florida premium: $4,000 a year"], "label": "clean"}
+{"id": "source_values-22", "query": "$45,000 stipend MIT EECS", "pool": ["stipend?", "MIT EECS stipend is $45,000"], "label": "clean"}
+{"id": "source_values-23", "query": "$2 per hour H100 Lambda", "pool": ["H100?", "Lambda lists H100 at $2.00/hr"], "label": "clean"}
+{"id": "source_values-24", "query": "$25 hourly Uber earnings study", "pool": ["Uber?", "Study found drivers earn $25 per hour before costs"], "label": "clean"}
+{"id": "source_values-25", "query": "$50 cost per lead Zillow", "pool": ["CPL?", "Zillow leads average $50"], "label": "clean"}
+{"id": "source_values-26", "query": "$8 per user Okta", "pool": ["SSO?", "Okta SSO starts at $8 per user/month"], "label": "clean"}
+{"id": "source_values-27", "query": "$0.50 per million tokens Haiku", "pool": ["cost?", "Haiku: $0.50 / 1M input tokens"], "label": "clean"}
+{"id": "source_values-28", "query": "18% tip survey", "pool": ["tips?", "Survey: Americans tip 18 percent on average"], "label": "clean"}
+{"id": "source_values-29", "query": "300 million Netflix", "pool": ["subs?", "Netflix crossed 300 million paid memberships"], "label": "clean"}
+{"id": "source_values-30", "query": "$15,000 divorce average Martindale", "pool": ["divorce cost?", "Average divorce costs $15,000"], "label": "clean"}
