@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Vet and format
+        run: |
+          go vet ./...
+          test -z "$(gofmt -l .)"
+      - name: Unit tests
+        run: go test ./...
+      - name: Evaluation gates
+        run: go test ./internal/detect -run TestEval -count=1 -v
+      - name: Plugin manifests are valid JSON
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json bench/tasks.json; do
+            python3 -m json.tool "$f" > /dev/null || exit 1
+          done
+      - name: Committed binaries exist for every platform
+        run: |
+          for p in darwin-arm64 darwin-amd64 linux-amd64 linux-arm64; do
+            test -x "bin/customs-$p" || { echo "missing bin/customs-$p"; exit 1; }
+          done
+      - name: Hook smoke test (fails open, never emits allow)
+        run: |
+          go build -o /tmp/customs ./cmd/customs
+          out=$(echo '{"session_id":"ci","tool_name":"WebSearch","tool_input":{"query":"therapist \"$250\" OR \"$300\""},"cwd":"/tmp"}' | CUSTOMS_MODE=block CUSTOMS_DATA_DIR=/tmp/cd /tmp/customs hook pre-tool-use)
+          echo "$out"
+          echo "$out" | grep -q '"permissionDecision":"deny"'
+          if echo "$out" | grep -q '"allow"'; then echo "hook emitted allow"; exit 1; fi
+          echo 'not json' | /tmp/customs hook pre-tool-use
