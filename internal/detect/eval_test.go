@@ -61,8 +61,13 @@ func classify(c corpusCase) (string, Result) {
 		return "skipped", Result{}
 	}
 	p := NewPool()
-	for _, e := range c.Pool {
-		p.Add(e, false)
+	// The first pool text is the user's request; the rest are tool outputs (sources).
+	for i, e := range c.Pool {
+		if i == 0 {
+			p.Add(e, false)
+		} else {
+			p.AddSource(e, nil)
+		}
 	}
 	r := Detect(q, p, DefaultOptions())
 	return r.Verdict, r

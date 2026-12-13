@@ -15,6 +15,7 @@ import (
 
 // Session is the persisted state for one run (session or subagent).
 type Session struct {
+	V            int          `json:"v"`
 	Transcript   string       `json:"transcript"`
 	Offset       int64        `json:"offset"`
 	Pool         *detect.Pool `json:"pool"`
@@ -28,6 +29,40 @@ type Session struct {
 	UserText     string       `json:"user_text,omitempty"`   // head of user messages, for the judge
 	RecentText   string       `json:"recent_text,omitempty"` // tail of tool output, for the judge
 	Updated      time.Time    `json:"updated"`
+
+	// Laundering guards (docs/detection.md#evidence-pool):
+	// Taint holds the guesses of flagged searches, keyed by tool_use_id, so their own results
+	// cannot source them. TaintURLs carries a taint to pages the agent then fetches from those
+	// results. Pending holds the values the agent itself wrote into a tool call, so the call's
+	// output cannot echo them back as evidence.
+	Taint     map[string]*detect.Exclusion `json:"taint,omitempty"`
+	TaintURLs map[string]*detect.Exclusion `json:"taint_urls,omitempty"`
+	Pending   map[string]*detect.Exclusion `json:"pending,omitempty"`
+}
+
+// Version of the persisted state; a mismatch discards old state (and re-reads the transcript).
+const Version = 2
+
+// New returns empty state.
+func New() *Session {
+	return &Session{V: Version, Pool: detect.NewPool(), Taint: map[string]*detect.Exclusion{},
+		TaintURLs: map[string]*detect.Exclusion{}, Pending: map[string]*detect.Exclusion{}}
+}
+
+// Init fills nil maps after decoding.
+func (s *Session) Init() {
+	if s.Pool == nil {
+		s.Pool = detect.NewPool()
+	}
+	if s.Taint == nil {
+		s.Taint = map[string]*detect.Exclusion{}
+	}
+	if s.TaintURLs == nil {
+		s.TaintURLs = map[string]*detect.Exclusion{}
+	}
+	if s.Pending == nil {
+		s.Pending = map[string]*detect.Exclusion{}
+	}
 }
 
 var unsafe = regexp.MustCompile(`[^A-Za-z0-9_.-]`)
@@ -45,13 +80,13 @@ func Path(dataDir, sessionID, agentID string) string {
 func Load(path string) *Session {
 	s := &Session{}
 	if b, err := os.ReadFile(path); err == nil {
-		if json.Unmarshal(b, s) != nil {
-			s = &Session{}
+		if json.Unmarshal(b, s) != nil || s.V != Version {
+			return New()
 		}
+	} else {
+		return New()
 	}
-	if s.Pool == nil {
-		s.Pool = detect.NewPool()
-	}
+	s.Init()
 	return s
 }
 

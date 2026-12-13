@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 
@@ -198,6 +199,7 @@ func inspect(in Input, cfg *config.Config, dataDir string) (*hookOutput, logx.Ev
 
 	out, action := decide(cfg, st, r)
 	ev.Action = action
+	Flag(st, in.ToolUseID, r)
 	if len(cfg.Warnings) > 0 && !st.ConfigWarned {
 		st.ConfigWarned = true
 		_ = logx.Append(dataDir, logx.Event{
@@ -228,7 +230,9 @@ func ingest(st *state.Session, path string, sidechain bool) error {
 		return err
 	}
 	if fi.Size() < st.Offset { // truncated or replaced: start over
-		*st = state.Session{Transcript: path, Pool: detect.NewPool(), Denied: st.Denied, DeniedValues: st.DeniedValues, Denies: st.Denies}
+		fresh := state.New()
+		fresh.Transcript, fresh.Denied, fresh.DeniedValues, fresh.Denies, fresh.Taint = path, st.Denied, st.DeniedValues, st.Denies, st.Taint
+		*st = *fresh
 	}
 	if _, err := f.Seek(st.Offset, io.SeekStart); err != nil {
 		return err
@@ -262,14 +266,62 @@ func Apply(st *state.Session, e transcript.Entry, sidechain bool) {
 		if len(st.UserText) < 1000 {
 			st.UserText = clip(st.UserText+"\n"+e.Text, 1000)
 		}
+	case transcript.KindToolUse:
+		st.Init()
+		ex := detect.ExclusionFor(inputText(e.Input))
+		if e.Tool == "WebFetch" {
+			if u, _ := e.Input["url"].(string); u != "" {
+				ex = ex.Merge(st.TaintURLs[normURL(u)])
+			}
+		}
+		if !ex.Empty() && e.ToolUseID != "" {
+			st.Pending[e.ToolUseID] = ex
+		}
 	case transcript.KindToolResult:
-		st.Pool.Add(e.Text, false)
+		st.Init()
+		taint := st.Taint[e.ToolUseID]
+		st.Pool.AddSource(e.Text, st.Pending[e.ToolUseID].Merge(taint))
+		if !taint.Empty() {
+			// Pages listed in a flagged search's results inherit its taint when fetched.
+			for _, u := range urlRe.FindAllString(e.Text, -1) {
+				st.TaintURLs[normURL(u)] = taint
+			}
+		}
+		delete(st.Pending, e.ToolUseID)
+		delete(st.Taint, e.ToolUseID)
 		st.RecentText = tail(st.RecentText+"\n"+e.Text, 1500)
 	case transcript.KindModel:
 		st.Model = e.Model
 	case transcript.KindInoculated:
 		st.Inoculated = true
 	}
+}
+
+// Flag records the guesses of a non-clean query so the call's own results cannot source them.
+// Shared by hook and audit.
+func Flag(st *state.Session, toolUseID string, r detect.Result) {
+	if r.Verdict == "clean" || toolUseID == "" {
+		return
+	}
+	st.Init()
+	if t := detect.TaintOf(r); t != nil {
+		st.Taint[toolUseID] = t
+	}
+}
+
+var urlRe = regexp.MustCompile(`https?://[^\s"'<>()\[\]{}]+`)
+
+func normURL(u string) string {
+	return strings.TrimRight(strings.TrimSuffix(strings.ToLower(u), "/"), ".,;")
+}
+
+// inputText flattens tool input to the text the agent wrote.
+func inputText(in map[string]any) string {
+	if len(in) == 0 {
+		return ""
+	}
+	b, _ := json.Marshal(in)
+	return string(b)
 }
 
 func clip(s string, n int) string {

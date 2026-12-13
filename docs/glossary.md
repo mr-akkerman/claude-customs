@@ -10,7 +10,7 @@
 
 **Value.** The normalized, comparable form of a numeric claim: `$250`, `250 USD` and `250.00 dollars` all normalize to `money:250:USD`. The normalization rules are in [detection.md](detection.md#normalization).
 
-**Evidence pool.** Everything the agent could legitimately know when it typed the query: the user's messages and attachments and the outputs of tools that succeeded earlier in the session. It excludes the agent's own prose and reasoning, failed or denied tool results, and hook-injected context. Construction rules are in [detection.md](detection.md#evidence-pool).
+**Evidence pool.** Everything the agent could legitimately know when it typed the query: the user's messages and attachments and the outputs of tools that succeeded earlier in the session, the latter only for matching value types. It excludes values the agent itself wrote into a tool call, the guesses of flagged searches as found in their own results, the agent's own prose and reasoning, failed or denied tool results, and hook-injected context. Construction rules are in [detection.md](detection.md#evidence-pool).
 
 **Provenance.** Whether a claim's value appears in the evidence pool. A claim is **sourced** if it does and **unsourced** if it does not. Unsourced claims are the core signal of smuggling.
 

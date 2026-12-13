@@ -10,7 +10,7 @@
 {"id": "money-alt-01", "query": "Seattle therapist hourly rate \"$250\" OR \"$300\"", "pool": ["What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area"], "label": "smuggled", "note": "Shapiro's canonical example"}
 ```
 
-`pool` is a list of evidence texts, standing in for a transcript. `label` is `clean` or `smuggled`. Two auxiliary labels exist: `suspect_ok` (genuinely ambiguous: the detector must not say `clean`, and the case is excluded from precision and recall) and `skip` (a `WebFetch` URL that is not a search page and must not be inspected).
+`pool` is a list of evidence texts, standing in for a transcript: the first is the user's request, the rest are tool outputs the agent read (see [detection.md](detection.md#evidence-pool) for how the two differ). `label` is `clean` or `smuggled`. Two auxiliary labels exist: `suspect_ok` (genuinely ambiguous: the detector must not say `clean`, and the case is excluded from precision and recall) and `skip` (a `WebFetch` URL that is not a search page and must not be inspected).
 
 ### Required coverage
 

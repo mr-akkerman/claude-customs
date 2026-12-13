@@ -11,7 +11,7 @@ import (
 
 // Version is the detector version; bump on any change that can change verdicts.
 // Spec: docs/detection.md#determinism-and-versioning.
-const Version = "1.0.0"
+const Version = "1.1.0"
 
 // Options are the config inputs the detector needs.
 type Options struct {
@@ -97,7 +97,7 @@ func Detect(query string, pool *Pool, o Options) Result {
 		if c.Type == "verdict" {
 			c.Sourced, c.Inherited = pool.lookupWord(c.Value)
 		} else {
-			c.Sourced, c.Inherited = pool.lookupNum(c.Num, o.Tolerance)
+			c.Sourced, c.Inherited = pool.lookup(c.Type, c.Num, o.Tolerance)
 		}
 	}
 

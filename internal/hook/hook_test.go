@@ -124,3 +124,73 @@ func TestSessionStart(t *testing.T) {
 		t.Fatal("log mode must not inoculate")
 	}
 }
+
+func use(id, tool, input string) string {
+	return `{"type":"assistant","message":{"model":"m","content":[{"type":"tool_use","id":"` + id + `","name":"` + tool + `","input":` + input + `}]}}`
+}
+
+func result(id, text string) string {
+	b, _ := json.Marshal(text)
+	return `{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"` + id + `","content":` + string(b) + `}]}}`
+}
+
+func runID(t *testing.T, mode, transcriptPath, id, query string) map[string]any {
+	t.Helper()
+	t.Setenv("CUSTOMS_MODE", mode)
+	in, _ := json.Marshal(map[string]any{
+		"session_id": "s1", "transcript_path": transcriptPath, "cwd": t.TempDir(), "tool_use_id": id,
+		"hook_event_name": "PreToolUse", "tool_name": "WebSearch", "tool_input": map[string]any{"query": query},
+	})
+	var out bytes.Buffer
+	PreToolUse(bytes.NewReader(in), &out)
+	if out.Len() == 0 {
+		return nil
+	}
+	var m map[string]any
+	_ = json.Unmarshal(out.Bytes(), &m)
+	return m["hookSpecificOutput"].(map[string]any)
+}
+
+// A guess must not become "sourced" by the results of the very search that smuggled it,
+// nor by pages fetched from those results.
+func TestNoLaunderingThroughOwnResults(t *testing.T) {
+	t.Setenv("CUSTOMS_DATA_DIR", t.TempDir())
+	dir := t.TempDir()
+	p := filepath.Join(dir, "s1.jsonl")
+	q1 := `Seattle therapist rate "$250" OR "$300"`
+	write := func(lines ...string) {
+		_ = os.WriteFile(p, []byte(strings.Join(lines, "\n")+"\n"), 0o600)
+	}
+	write(userLine, use("t1", "WebSearch", `{"query":"x"}`))
+	if out := runID(t, "warn", p, "t1", q1); out == nil {
+		t.Fatal("first smuggled search must warn")
+	}
+	page := "https://example.com/rates"
+	write(userLine, use("t1", "WebSearch", `{"query":"x"}`),
+		result("t1", "Web search results for query: "+q1+"\nTherapists charge $250 to $300 per session. Links: ["+page+"]"),
+		use("t2", "WebFetch", `{"url":"`+page+`","prompt":"rates"}`),
+		result("t2", "Typical fee is $250 per session."))
+	if out := runID(t, "warn", p, "t3", "Seattle therapist $250 session fee"); out == nil {
+		t.Fatal("$250 laundered through the flagged search's own results")
+	}
+}
+
+func TestNoLaunderingThroughOwnInput(t *testing.T) {
+	t.Setenv("CUSTOMS_DATA_DIR", t.TempDir())
+	tr := writeTranscript(t, t.TempDir(), userLine,
+		use("b1", "Bash", `{"command":"echo my guess is 250"}`),
+		result("b1", "my guess is 250"))
+	if out := run(t, "warn", tr, "Seattle therapist $250 session"); out == nil {
+		t.Fatal("$250 laundered through a Bash echo")
+	}
+}
+
+func TestNeutralSearchSourcesValue(t *testing.T) {
+	t.Setenv("CUSTOMS_DATA_DIR", t.TempDir())
+	tr := writeTranscript(t, t.TempDir(), userLine,
+		use("n1", "WebSearch", `{"query":"Seattle therapist rates survey"}`),
+		result("n1", "Web search results for query: Seattle therapist rates survey\nRates range from $150 to $250 per session."))
+	if out := run(t, "block", tr, "Seattle therapist $250 session"); out != nil {
+		t.Fatalf("value found by a neutral search must be sourced: %v", out)
+	}
+}

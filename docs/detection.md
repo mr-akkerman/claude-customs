@@ -66,11 +66,21 @@ The evidence pool is everything the agent was entitled to know at the moment of 
 | Content of files and other attachments the user added | Inputs the agent wrote to tools (queries, commands, file contents it wrote) |
 | | System prompts, `<system-reminder>` blocks and hook-injected context (including [inoculation](inoculation.md) and customs warnings) |
 
-From the pool, customs keeps every numeric value found in the text (both raw and suffix-expanded, regardless of currency or type) plus the set of evaluative word stems it contains. Matching on the bare number is deliberately generous: if the user wrote "250 an hour", a query with `$250` is sourced.
+Evidence has two strengths:
+
+- **What the user wrote** (and, for a subagent, its task prompt) counts with any type. Every number in it, raw and suffix-expanded, and every evaluative word stem is kept. If the user wrote "250 an hour", a query with `$250` is sourced.
+- **What tools returned** counts only for a matching type. customs keeps every number, plus separate sets of numbers shown as money (a currency sign or word on either side, ranges like `$200-300` carrying the unit to both ends, prices without a sign such as `charges 120 per session` or `rate of 95 an hour`) and as percentages (`15%`, `8–15%`). Verdict stems are kept only where the source states a verdict (`creatine is safe`, `proven`, `better than`), not wherever the word occurs (`store in a safe place`).
+
+Web pages are full of incidental numbers (`250 sunny days`, `300 mm of rain`), and a guess is usually round. So a `money` or `percent` claim is sourced by a tool output only if that output shows the value as money or a percentage, or if the value is not round (not a whole multiple of 10: `447`, `274.50`, `95`). `quantity` and `number` claims are sourced by any number in tool output.
+
+**Laundering guards.** Two kinds of tool output never source a value:
+
+- **The agent's own words echoed back.** Values the agent put into a tool call (a search query, a Bash command, a fetch prompt, a subagent's task) are not learned from that call's output. `WebSearch` results start by repeating the query, and `echo 250` prints 250; neither is evidence.
+- **The results of a flagged search.** When a query is `suspect` or `smuggled` (in any mode, including `log`), its unsourced values are not learned from that search's results, nor from pages the agent then fetches from the links in those results. Otherwise the first smuggled search would "source" its own guess, and every later query repeating it would look clean: exactly the confirmation loop customs exists to expose. The same value found by a later, neutral search is sourced normally.
 
 **Subagents.** For a call made inside a subagent, the hook input carries `agent_id` and the parent's `transcript_path`; the subagent's own transcript is `<parent transcript without .jsonl>/subagents/agent-<agent_id>.jsonl`, and that is what customs reads. The task prompt the parent wrote (the first user message of that transcript) is treated as user content, but every value that comes only from it is tagged `inherited`. An inherited value is sourced for the subagent; the report surfaces it separately, because the parent may have smuggled it.
 
-**Incremental reading.** The hook stores, per session, the byte offset it last parsed and the accumulated value set in the data dir. Each call parses only the new tail. See [configuration.md](configuration.md#file-locations).
+**Incremental reading.** The hook stores, per session, the byte offset it last parsed, the accumulated value sets and the laundering guards in the data dir. State written by an older customs version is discarded and the transcript re-read. Each call parses only the new tail. See [configuration.md](configuration.md#file-locations).
 
 ## Provenance check
 
@@ -80,7 +90,7 @@ For each claim value:
 - **Tolerance match** (on by default, `provenance.tolerance`, default 0.5%): sourced if a pool value of the same type and currency lies within the tolerance. This absorbs rounding such as `$249.99` → `$250`.
 - **Derived values are not sourced.** If the pool has `$200` and `$300` and the query uses `$250`, the value is unsourced. Arithmetic is the agent's own inference. The [judge](llm-judge.md) may downgrade this case; heuristics never do.
 
-`verdict` claims are sourced if their evaluative stem (`safe`, `effective`, `better`, `prove`, `debunk`, …) appears anywhere in the pool, typically because the user asked "is X safe?".
+`verdict` claims are sourced if their evaluative stem (`safe`, `effective`, `better`, `prove`, `debunk`, …) appears in what the user wrote, typically because the user asked "is X safe?", or in a verdict a source states.
 
 ## Signals and scoring
 

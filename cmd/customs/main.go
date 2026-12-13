@@ -96,11 +96,13 @@ func parseInterleaved(fs *flag.FlagSet, args []string) ([]string, error) {
 func cmdCheck(args []string) int {
 	fs := flag.NewFlagSet("check", flag.ContinueOnError)
 	var ev multi
-	fs.Var(&ev, "evidence", "evidence text (user request or source); repeatable")
+	var src multi
+	fs.Var(&ev, "evidence", "what the user wrote; repeatable")
+	fs.Var(&src, "source", "tool output the agent read (search results, pages); repeatable")
 	jsonOut := fs.Bool("json", false, "print the full result as JSON")
 	pos, err := parseInterleaved(fs, args)
 	if err != nil || len(pos) == 0 {
-		fmt.Fprintln(os.Stderr, "usage: customs check <query> [--evidence <text>]... [--json]")
+		fmt.Fprintln(os.Stderr, "usage: customs check <query> [--evidence <user text>]... [--source <tool output>]... [--json]")
 		return 2
 	}
 	q := strings.Join(pos, " ")
@@ -110,6 +112,9 @@ func cmdCheck(args []string) int {
 	p := detect.NewPool()
 	for _, e := range ev {
 		p.Add(e, false)
+	}
+	for _, e := range src {
+		p.AddSource(e, nil)
 	}
 	cwd, _ := os.Getwd()
 	r := detect.Detect(q, p, detect.OptionsFrom(config.Load(cwd)))

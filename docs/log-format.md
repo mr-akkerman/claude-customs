@@ -30,7 +30,7 @@
   "mode": "block",
   "action": "denied",
   "latency_ms": 7,
-  "detector_version": "1.0.0",
+  "detector_version": "1.1.0",
   "error": null
 }
 ```

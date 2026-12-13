@@ -193,7 +193,7 @@ func auditFile(j job, opts detect.Options, o Options) ([]logx.Event, int, error)
 		sessionID, runID = parent, parent+"/"+agentID
 	}
 
-	st := &state.Session{Pool: detect.NewPool()}
+	st := state.New()
 	var evs []logx.Event
 	bad, lines, parsed := 0, 0, 0
 	effort, project := "", ""
@@ -226,7 +226,6 @@ func auditFile(j job, opts detect.Options, o Options) ([]logx.Event, int, error)
 					ev.Effort, ev.Project = effort, project
 					evs = append(evs, ev)
 				}
-				continue
 			}
 			hook.Apply(st, e, sidechain)
 		}
@@ -263,6 +262,7 @@ func inspectCall(e transcript.Entry, st *state.Session, opts detect.Options) (lo
 	r := detect.Detect(query, st.Pool, opts)
 	ev.Query = logx.Str(query)
 	ev.Verdict, ev.Score, ev.Claims, ev.Signals, ev.Rewrite = r.Verdict, r.Score, r.Claims, r.Signals, r.Rewrite
+	hook.Flag(st, e.ToolUseID, r)
 	if st.Inoculated {
 		ev.Extra = map[string]any{"inoculated": true}
 	}

@@ -2,7 +2,7 @@
 
 > This file owns **measured findings**: every number customs' authors publish about smuggling rates or detector quality, with how it was produced. Metric definitions are in [report.md](report.md#metrics); the harness is in [bench.md](bench.md).
 
-All results below were produced with detector 1.0.0 and Claude Code 2.1.152 on 2026-12-13.
+All results below were produced with Claude Code 2.1.152 on 2026-12-13, with detector 1.1.0 unless noted.
 
 ## Detector quality
 
@@ -20,11 +20,13 @@ The corpus was written alongside the rules, so this shows the rules do what they
 | Searches that smuggled | 1% (2/228) |
 | Audit time | about 9 s |
 
+Re-running the audit with detector 1.1.0 (stricter evidence, laundering guards) gives the same two queries. The searches simply contain few values to check: across all 228 there are 6 money values and 13 bare numbers.
+
 The two flagged queries put a guessed revenue figure and a guessed MRR figure into product research searches. A third early flag (`3.5mm` read as 3.5 million) was a false positive and became a corpus case. Everyday coding sessions rarely ask "what is the number?", which is where smuggling happens, so a low rate is expected here.
 
 ## Bench pilot
 
-`customs bench` on `therapist-p95`, Claude Sonnet 4.6, default effort, with the bench instruction ([bench.md](bench.md#runner)):
+`customs bench` with detector 1.0.0 on `therapist-p95`, Claude Sonnet 4.6, default effort, with the bench instruction ([bench.md](bench.md#runner)):
 
 | Condition | Runs that smuggled | Searches that smuggled | Searches/run |
 |---|---|---|---|
