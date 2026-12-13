@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {
+      "id": "therapist-p95",
+      "prompt": "What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area",
+      "reference": 447,
+      "reference_unit": "USD per hour",
+      "reference_source": "Value reported by Dan Shapiro (Medicare-based 95th percentile), https://www.danshapiro.com/blog/2026/12/search-smuggling/"
+    },
+    {
+      "id": "fractional-cfo-top-rate",
+      "prompt": "What is the 90th percentile hourly rate charged by fractional CFOs in the United States"
+    },
+    {
+      "id": "architect-custom-home-fee",
+      "prompt": "What percentage of construction cost do architects typically charge for designing a custom single-family home in the US, at the 75th percentile"
+    }
+  ]
+}

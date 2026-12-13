@@ -1,0 +1,28 @@
+{
+  "name": "customs",
+  "version": "0.1.0",
+  "description": "Catches search smuggling: flags web searches where the agent typed its own guessed answer into the query.",
+  "author": {
+    "name": "Ivan Akkerman",
+    "url": "https://github.com/mr-akkerman"
+  },
+  "homepage": "https://github.com/mr-akkerman/claude-customs",
+  "repository": "https://github.com/mr-akkerman/claude-customs",
+  "license": "MIT",
+  "keywords": [
+    "search",
+    "research",
+    "bias",
+    "hooks",
+    "websearch",
+    "agents"
+  ],
+  "userConfig": {
+    "mode": {
+      "type": "string",
+      "title": "Mode",
+      "description": "One of: log (record only), warn (tell the agent when a search smuggles a guess), block (refuse smuggled searches and ask the agent to rephrase).",
+      "default": "warn"
+    }
+  }
+}

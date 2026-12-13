@@ -1,0 +1,17 @@
+#!/bin/sh
+# Launcher: picks the prebuilt binary for this platform. Fails open (exit 0, no output)
+# on unsupported platforms so hooks never break the agent. See docs/distribution.md.
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+case "$(uname -s)" in
+  Darwin) os=darwin ;;
+  Linux) os=linux ;;
+  *) exit 0 ;;
+esac
+case "$(uname -m)" in
+  arm64|aarch64) arch=arm64 ;;
+  x86_64|amd64) arch=amd64 ;;
+  *) exit 0 ;;
+esac
+bin="$dir/customs-$os-$arch"
+[ -x "$bin" ] || exit 0
+exec "$bin" "$@"

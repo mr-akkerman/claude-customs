@@ -1,0 +1,15 @@
+{
+  "name": "claude-customs",
+  "description": "customs — catches AI agents smuggling their guessed answers into web searches.",
+  "owner": {
+    "name": "Ivan Akkerman",
+    "url": "https://github.com/mr-akkerman"
+  },
+  "plugins": [
+    {
+      "name": "customs",
+      "source": "./",
+      "description": "Catches search smuggling: flags web searches where the agent typed its own guessed answer into the query."
+    }
+  ]
+}
